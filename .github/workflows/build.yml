@@ -21,11 +21,12 @@ jobs:
       - name: Unzip the port
         run: unzip -q -o reprocessing-portable-batch2.zip
 
-      - name: Get FreeVGUI (submodule, not inside the zip)
+      - name: Get FreeVGUI (version that matches this SDK)
         working-directory: reprocessing-portable
         run: |
           rm -rf freevgui
-          git clone --depth 1 https://github.com/FWGS/freevgui.git freevgui
+          git clone https://github.com/FWGS/freevgui.git freevgui
+          git -C freevgui checkout 410c35c~1
 
       - name: Install NDK and CMake
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;26.1.10909125" "cmake;3.22.1"
